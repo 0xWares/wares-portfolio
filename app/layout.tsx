@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,6 +12,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>{children}</body>
+      <Script id="gtm-data-layer" strategy="beforeInteractive">
+        {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`}
+      </Script>
+      <Script
+        id="google-tag-manager"
+        src="https://www.googletagmanager.com/gtm.js?id=GTM-WDL5V9H6"
+        strategy="afterInteractive"
+        async
+      />
     </html>
   );
 }
